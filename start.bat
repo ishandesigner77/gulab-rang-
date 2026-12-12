@@ -1,8 +1,7 @@
 @echo off
 cd /d "%~dp0"
-set PORT=5500
-where py >nul 2>nul && (start "" http://localhost:%PORT% & py -m http.server %PORT% & goto :eof)
-where node >nul 2>nul && (start "" http://localhost:%PORT% & npx --yes serve -l %PORT% . & goto :eof)
-where python >nul 2>nul && (start "" http://localhost:%PORT% & python -m http.server %PORT% & goto :eof)
-echo Install Python or Node.js, then run this file again.
+where node >nul 2>nul || (echo Node.js is needed. Install the LTS version from https://nodejs.org and run this again. & pause & exit /b 1)
+if not exist node_modules (echo Installing for the first time, this takes a minute... & call npm install || (pause & exit /b 1))
+echo Starting Gulab Rang at http://127.0.0.1:5173 - close this window to stop.
+call npm run dev
 pause
